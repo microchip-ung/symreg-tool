@@ -9,6 +9,10 @@
 #include "symreg.h"
 #include "symreg_paths.h"
 
+#include <glob.h>
+#include <stdlib.h>
+#include <string.h>
+
 static int sr_lan9645x_wait(void)
 {
     return 0;
@@ -19,7 +23,36 @@ static void sr_lan9645x_signal(void)
 }
 
 static sr_io_t *sr_lan9645x_init(void) {
-        return sr_io_fd_init(LAN9645X_DEBUG_PATH);
+	const char *env = getenv("SYMREG_MEM");
+	char *path = NULL;
+	glob_t g;
+
+	if (env && *env) {
+		path = strdup(env);
+	} else if (glob(LAN9645X_DEBUG_GLOB, 0, NULL, &g) == 0) {
+		if (g.gl_pathc == 1) {
+			path = strdup(g.gl_pathv[0]);
+		} else if (g.gl_pathc > 1) {
+			fprintf(stderr,
+				"symreg: %zu lan9645x instances found. Set SYMREG_MEM to one of:\n",
+				g.gl_pathc);
+			for (size_t i = 0; i < g.gl_pathc; i++)
+				fprintf(stderr, "  %s\n", g.gl_pathv[i]);
+			globfree(&g);
+			exit(EXIT_FAILURE);
+		}
+		globfree(&g);
+	}
+
+	if (!path && access(LAN9645X_DEBUG_PATH, F_OK) == 0)
+		path = strdup(LAN9645X_DEBUG_PATH);
+
+	if (!path) {
+		fprintf(stderr, "symreg: no lan9645x mem file found\n");
+		exit(EXIT_FAILURE);
+	}
+
+	return sr_io_fd_init(path);
 }
 
 static void sr_lan9645x_dump_mac(void)

@@ -6,13 +6,25 @@
 #include <string.h>
 #include <unistd.h>
 #include <dirent.h>
+#include <glob.h>
 
 #include "symreg_paths.h"
 
 static const char *detect_lan9645x(void)
 {
+    glob_t g;
+    int found;
+
+    if (glob(LAN9645X_DEBUG_GLOB, 0, NULL, &g) == 0) {
+        found = g.gl_pathc > 0;
+        globfree(&g);
+        if (found)
+            return "lan9645x";
+    }
+
     if (access(LAN9645X_DEBUG_PATH, F_OK) == 0)
         return "lan9645x";
+
     return NULL;
 }
 
