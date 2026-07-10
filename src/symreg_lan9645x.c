@@ -7,6 +7,7 @@
  */
 
 #include "symreg.h"
+#include "symreg_paths.h"
 
 static int sr_lan9645x_wait(void)
 {
@@ -18,7 +19,7 @@ static void sr_lan9645x_signal(void)
 }
 
 static sr_io_t *sr_lan9645x_init(void) {
-        return sr_io_fd_init("/sys/kernel/debug/lan9645x/mem");
+        return sr_io_fd_init(LAN9645X_DEBUG_PATH);
 }
 
 static void sr_lan9645x_dump_mac(void)

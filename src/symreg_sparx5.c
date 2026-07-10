@@ -7,6 +7,7 @@
  */
 
 #include "symreg.h"
+#include "symreg_paths.h"
 
 static int sr_sparx5_wait(void)
 {
@@ -18,7 +19,7 @@ static void sr_sparx5_signal(void)
 }
 
 static sr_io_t *sr_sparx5_init(void) {
-        return sr_io_fd_init("/sys/kernel/debug/symreg/mem");
+        return sr_io_fd_init(SYMREG_NATIVE_MEM);
 }
 
 const sr_ops_t sr_sparx5_ops = {

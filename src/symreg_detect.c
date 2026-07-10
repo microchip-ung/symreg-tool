@@ -7,9 +7,7 @@
 #include <unistd.h>
 #include <dirent.h>
 
-#define LAN9645X_DEBUG_PATH "/sys/kernel/debug/lan9645x/mem"
-#define DT_COMPATIBLE_PATH  "/proc/device-tree/compatible"
-#define PCI_DEVICES_PATH    "/sys/bus/pci/devices"
+#include "symreg_paths.h"
 
 static const char *detect_lan9645x(void)
 {
