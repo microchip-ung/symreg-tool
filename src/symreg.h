@@ -6,6 +6,9 @@
  * Copyright (c) 2026 Microchip Technology Inc.
  */
 
+#ifndef SYMREG_H
+#define SYMREG_H
+
 #include <stdbool.h>
 #include <stdint.h>
 #include <sys/types.h>
@@ -123,5 +126,7 @@ int sr_io_close(sr_io_t *io);
 sr_io_t *sr_io_pci_init(void);
 sr_io_t *sr_io_sim_init(void);
 sr_io_t *sr_io_fd_init(char *path);
+
+#endif /* SYMREG_H */
 
 /* vim: set ts=4 sw=4 sts=4 tw=120 cc=80,120 et ft=c cino=(0,w1,Ws,t0,\:s,l1 :*/
