@@ -12,6 +12,7 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include "symreg.h"
+#include "symreg_paths.h"
 
 static int sr_lan966x_wait(void)
 {
@@ -23,7 +24,7 @@ static void sr_lan966x_signal(void)
 }
 
 static sr_io_t *sr_lan966x_init(void) {
-        return sr_io_fd_init("/sys/kernel/debug/symreg/mem");
+        return sr_io_fd_init(SYMREG_NATIVE_MEM);
 }
 
 static void sr_lan966x_dump_mac(void)
